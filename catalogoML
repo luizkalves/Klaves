@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Animado de Produtos Afiliados</title>
+    <style>
+        /* Estilo geral do carrossel */
+        ul {
+            width: 100vw; /* Largura total da tela */
+            height: 300px; /* Altura ajustável */
+            padding: 10px;
+            overflow-x: scroll; /* Rolagem horizontal */
+            scroll-snap-type: x mandatory; /* Encaixe obrigatório nos itens */
+            columns: 1; /* Modo colunas para múltiplos itens por "página" */
+            text-align: center;
+            list-style-type: none; /* Remove bullets */
+            margin: 0;
+            anchor-name: --meu-carrossel; /* Para posicionar botões */
+            scroll-marker-group: after; /* Grupo de marcadores */
+            scroll-behavior: smooth; /* Rolagem suave */
+        }
+
+        /* Estilo de cada item (produto) */
+        li {
+            display: inline-block;
+            height: 100%; /* Preenche a altura */
+            width: 200px; /* Largura fixa por imagem; ajuste para caber mais itens */
+            background-color: #f9f9f9; /* Fundo leve */
+            border: 1px solid #ddd; /* Borda sutil */
+            padding: 10px;
+            margin: 0 10px; /* Espaçamento entre itens */
+            text-align: center;
+            transition: transform 0.3s ease; /* Animação suave no hover */
+        }
+
+        li:hover {
+            transform: scale(1.05); /* Cresce ligeiramente ao passar o mouse */
+        }
+
+        li a {
+            text-decoration: none; /* Remove sublinhado dos links */
+        }
+
+        li img {
+            width: 100%; /* Imagem preenche o item */
+            height: auto; /* Mantém proporção */
+            display: block;
+            margin-bottom: 10px; /* Espaço para o botão */
+        }
+
+        /* Botão "Comprar Agora" */
+        .buy-now {
+            display: block;
+            background-color: #3483fa; /* Cor azul do Mercado Livre */
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .buy-now:hover {
+            background-color: #2968c8; /* Escurece no hover */
+        }
+
+        /* Botões de navegação (esquerda/direita) */
+        ul::scroll-button(*) {
+            position: absolute;
+            position-anchor: --meu-carrossel;
+            border: 0;
+            font-size: 2rem;
+            background: none;
+            color: black;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+        ul::scroll-button(*):hover,
+        ul::scroll-button(*):focus {
+            opacity: 1;
+        }
+
+        ul::scroll-button(*):active {
+            translate: 1px 1px;
+        }
+
+        ul::scroll-button(*):disabled {
+            opacity: 0.2;
+            cursor: unset;
+        }
+
+        ul::scroll-button(left) {
+            content: "◄";
+            right: calc(anchor(left) + 70px);
+            bottom: calc(anchor(top) + 13px);
+        }
+
+        ul::scroll-button(right) {
+            content: "►";
+            left: calc(anchor(right) + 70px);
+            bottom: calc(anchor(top) + 13px);
+        }
+
+        /* Marcadores de página (pontinhos abaixo) */
+        ul::scroll-marker-group {
+            position: absolute;
+            position-anchor: --meu-carrossel;
+            top: calc(anchor(bottom) - 70px);
+            justify-self: anchor-center;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        ul::column::scroll-marker {
+            content: "";
+            width: 16px;
+            height: 16px;
+            background-color: transparent;
+            border: 2px solid black;
+            border-radius: 50%;
+        }
+
+        ul::column::scroll-marker:target-current {
+            background-color: black;
+        }
+
+        /* Cores alternadas para teste (remova se não quiser) */
+        li:nth-child(even) {
+            background-color: #e6f7ff;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <!-- Adicione mais <li> aqui para novos produtos. Troque src (imagem) e href (link de afiliado) -->
+        <li>
+            <a href="SEU_LINK_AFILIADO_1">
+                <img src="URL_DA_IMAGEM_DO_PRODUTO_1" alt="Produto 1">
+            </a>
+            <a href="SEU_LINK_AFILIADO_1" class="buy-now">Comprar Agora</a>
+        </li>
+        <li>
+            <a href="SEU_LINK_AFILIADO_2">
+                <img src="URL_DA_IMAGEM_DO_PRODUTO_2" alt="Produto 2">
+            </a>
+            <a href="SEU_LINK_AFILIADO_2" class="buy-now">Comprar Agora</a>
+        </li>
+        <li>
+            <a href="SEU_LINK_AFILIADO_3">
+                <img src="URL_DA_IMAGEM_DO_PRODUTO_3" alt="Produto 3">
+            </a>
+            <a href="SEU_LINK_AFILIADO_3" class="buy-now">Comprar Agora</a>
+        </li>
+        <!-- Continue adicionando itens... -->
+    </ul>
+</body>
+</html>
